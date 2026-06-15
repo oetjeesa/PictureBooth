@@ -70,19 +70,23 @@ The script loops idle until the "take picture" button is pressed.
 - **`portrait.py`** — simpler variant: skips background selection and
   compositing; just takes the photo and prints it directly to the Canon Selphy.
 
-## Files
+## Layout
 
 - `main.py`, `portrait.py` — the two booth modes
-- `1kerst.jpg`, `2strand.jpg`, `3harrypotter.jpg`, `4leeuwen.jpg` — background
-  images
-- `snapshot.jpg` — the most recently captured frame
-- `*.mp3` — Dutch voice prompts (welcome, countdown numbers, select, wait,
+- `images/` — background images
+  (`1kerst.jpg`, `2strand.jpg`, `3harrypotter.jpg`, `4leeuwen.jpg`)
+- `sounds/` — Dutch voice prompts (welcome, countdown numbers, select, wait,
   done, etc.)
+- `snapshot.jpg` — the most recently captured frame (written by `rpicam-still`)
+
+The scripts are run from the project root and reference assets via the
+`SoundDir` and `ImageDir` paths, so keep that working directory when launching.
 
 ## Configuration
 
-Pin assignments, playback volume, and the background list are set in the
-`CONFIG` block at the top of `main.py` / `portrait.py`.
+Pin assignments, playback volume, the background list, and the `sounds/` /
+`images/` folder names are set in the `CONFIG` block at the top of
+`main.py` / `portrait.py`.
 
 ## Notes
 

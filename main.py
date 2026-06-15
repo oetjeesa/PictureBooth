@@ -11,6 +11,8 @@ MakePicPin = 3 # Pin on which detection of new picture is
 FlashPin = 4 # Pin to enable the flash lights
 BackgroundPins = [6, 13, 19, 26] # Pins for background
 BackgroundOptions = ['1kerst', '2strand', '3harrypotter', '4leeuwen']
+SoundDir = 'sounds' # Folder holding the .mp3 voice prompts
+ImageDir = 'images' # Folder holding the background images
 # Note externally numbers are from 1,...
 # Internally it ranges from 0,...
 
@@ -23,6 +25,9 @@ BackgroundOptions = ['1kerst', '2strand', '3harrypotter', '4leeuwen']
 MakePicButton = Button(MakePicPin, pull_up=True, bounce_time=0.2)
 BackgroundButtons = [Button(pin, pull_up=True, bounce_time=0.3) for pin in BackgroundPins]
 Flash = OutputDevice(FlashPin, initial_value=False)
+
+def Play(name):
+    os.system('mpg321 -g '+Volume+' '+SoundDir+'/'+name+'.mp3') # Play a voice prompt
 
 def GetSelectedBackground():
     while True:
@@ -37,41 +42,41 @@ while True:
     MakePicButton.wait_for_press() # Block until the button is pressed
 
     # Ask & select the background
-    os.system('mpg321 -g '+Volume+' welkom.mp3') # Message welcome
+    Play('welkom') # Message welcome
     time.sleep(1)
 
-    os.system('mpg321 -g '+Volume+' selecteer.mp3') # Message to ask for picture selection
+    Play('selecteer') # Message to ask for picture selection
     for i in range(0,len(BackgroundOptions)):
         time.sleep(0.5)
-        os.system('mpg321 -g '+Volume+' '+BackgroundOptions[i]+'.mp3')
+        Play(BackgroundOptions[i])
     print('% Entering selecting the background routine')
     BackgroundID = GetSelectedBackground()
     print('% Gevonden pin: '+str(BackgroundID))
-    os.system('mpg321 -g '+Volume+' geselecteerd.mp3') # Message to tell which one selected
+    Play('geselecteerd') # Message to tell which one selected
     time.sleep(1)
-    os.system('mpg321 -g '+Volume+' '+BackgroundOptions[BackgroundID]+'.mp3')
-    backgroundfilename = BackgroundOptions[BackgroundID]+'.jpg'
+    Play(BackgroundOptions[BackgroundID])
+    backgroundfilename = ImageDir+'/'+BackgroundOptions[BackgroundID]+'.jpg'
 
     # Countdown and take the snapshot
     time.sleep(1)
-    os.system('mpg321 -g '+Volume+' poseer.mp3') # Message that countdown starts
+    Play('poseer') # Message that countdown starts
     time.sleep(1)
-    os.system('mpg321 -g '+Volume+' vijf.mp3') # Message that countdown starts
+    Play('vijf') # Countdown: five
     time.sleep(1)
     Flash.on()
     os.system('rpicam-still -o snapshot.jpg &') # Make the snapshot
-    os.system('mpg321 -g '+Volume+' vier.mp3') # Message that countdown starts
+    Play('vier') # Countdown: four
     time.sleep(1)
-    os.system('mpg321 -g '+Volume+' drie.mp3') # Message that countdown starts
+    Play('drie') # Countdown: three
     time.sleep(1)
-    os.system('mpg321 -g '+Volume+' twee.mp3') # Message that countdown starts
+    Play('twee') # Countdown: two
     time.sleep(1)
-    os.system('mpg321 -g '+Volume+' een.mp3') # Message that countdown starts
+    Play('een') # Countdown: one
     print('% Picture taken, now converting')
 
     # Wait and convert the pictures
     time.sleep(2)
-    os.system('mpg321 -g '+Volume+' wachten.mp3') # Tell the user to wait
+    Play('wachten') # Tell the user to wait
     Flash.off()
     os.system('convert snapshot.jpg -resize 2400x1600 -crop 1800x1600+120+0 snapshot2.jpg')
     #os.system('convert snapshot2.jpg -fuzz 40% -transparent \'90af61\' snapshot_green_removed.png') # Remove the green background with image magick
@@ -83,4 +88,4 @@ while True:
     # Print picture and inform ready
     #os.system('lp -d Canon_CP910_ipp '+outputfilename) # Print the picture with cups
     time.sleep(30)
-    os.system('mpg321 -g '+Volume+' klaar.mp3') # Tell user that it is finished
+    Play('klaar') # Tell user that it is finished
