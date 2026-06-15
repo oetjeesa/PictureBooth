@@ -1,0 +1,8 @@
+# Generated output from a booth run
+snapshot2.jpg
+snapshot_green_removed.png
+snapshot_*.jpg
+
+# Python
+__pycache__/
+*.pyc
